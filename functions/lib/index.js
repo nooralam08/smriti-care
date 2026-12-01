@@ -27,7 +27,7 @@ exports.verifyAndLinkPatientCode = (0, https_1.onCall)(async (request) => {
         throw new https_1.HttpsError("invalid-argument", "Access code is required.");
     }
     const cleanCode = rawCode.trim().toUpperCase();
-    if (cleanCode.length < 7) {
+    if (!/^SMR-[A-Z0-9]{4}-[A-Z0-9]{2}$/.test(cleanCode)) {
         throw new https_1.HttpsError("invalid-argument", "Invalid access code format.");
     }
     const codeRef = db.collection("patientAccessCodes").doc(cleanCode);
